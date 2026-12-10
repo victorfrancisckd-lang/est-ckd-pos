@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#17202a">
+<meta name="description" content="EST CKD Auto & Associates receipt maker">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.svg" type="image/svg+xml">
+
+<title>EST CKD Auto & Associates — Receipt Maker</title>
+<style>
+:root{--ink:#17202a;--muted:#667085;--line:#d8dee6;--accent:#17202a}
+*{box-sizing:border-box} body{margin:0;background:#f2f4f7;color:#17202a;font:15px system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+header{background:#17202a;color:#fff;padding:18px 16px}header h1{font-size:19px;margin:0 0 4px}header p{margin:0;color:#d0d5dd;font-size:13px}
+main{max-width:760px;margin:0 auto;padding:14px}
+.card{background:#fff;border:1px solid #e4e7ec;border-radius:14px;padding:15px;margin:0 0 13px;box-shadow:0 1px 2px #1018280d}
+h2{font-size:16px;margin:0 0 12px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+label{display:block;font-size:12px;color:#475467;margin:0 0 5px}
+input,select,textarea{width:100%;border:1px solid #cfd5dd;border-radius:9px;padding:10px;font:inherit;background:#fff;color:#17202a;min-width:0}
+input:focus,select:focus{outline:2px solid #98a2b3;border-color:#667085}
+.full{grid-column:1/-1}.items-head,.item{display:grid;grid-template-columns:minmax(0,1fr) 64px 104px 32px;gap:6px;align-items:center}
+.items-head{font-size:11px;color:#667085;margin-bottom:6px}.item{margin-bottom:8px}.item input{padding:9px 7px;font-size:13px}
+.remove{border:0;background:#fee4e2;color:#b42318;border-radius:8px;height:38px;font-size:18px}
+button{border:0;border-radius:10px;padding:12px 14px;font:600 14px system-ui;cursor:pointer}
+.primary{background:#17202a;color:white}.secondary{background:#eaecf0;color:#17202a}.actions{display:grid;grid-template-columns:1fr 1fr;gap:9px}.actions button{width:100%}
+#add{margin-top:4px;width:100%}.hint{font-size:12px;color:#667085;line-height:1.45;margin:8px 0 0}
+.total{display:flex;justify-content:space-between;font-weight:800;font-size:18px;border-top:1px dashed #98a2b3;padding-top:10px;margin-top:10px}
+.preview{background:#fff;border:1px dashed #98a2b3;padding:14px;max-width:340px;margin:auto;font:12px/1.35 "Courier New",monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+.preview-title{text-align:center;font-weight:bold;margin-bottom:8px}
+.smallnote{font-size:12px;color:#667085}
+@media(max-width:420px){.grid{grid-template-columns:1fr}.full{grid-column:auto}.items-head,.item{grid-template-columns:minmax(0,1fr) 48px 88px 28px}.item input{font-size:12px;padding:8px 5px}}
+@media print{
+ body{background:#fff}header,main>.card:not(.preview-card),.preview-card h2,.preview-card .smallnote{display:none!important}
+ main{padding:0;margin:0;max-width:none}.card{border:0;box-shadow:none;padding:0;margin:0}
+ .preview{border:0;padding:0;width:48mm;max-width:48mm;margin:0;font-size:10px;line-height:1.25}
+ @page{size:58mm auto;margin:2mm}
+}
+</style>
+</head>
+<body>
+<header><h1>EST CKD AUTO & ASSOCIATES</h1><p>66 JUBILEE ROAD · 58mm Receipt Maker</p></header>
+<main>
+<section class="card">
+<h2>Receipt details</h2>
+<div class="grid">
+<div><label>Receipt / Sale ID</label><input id="saleId" placeholder="e.g. CKD-0001"></div>
+<div><label>Date & time</label><input id="date" type="datetime-local"></div>
+<div><label>Cashier</label><input id="cashier" placeholder="Cashier name"></div>
+<div><label>Customer</label><input id="customer" placeholder="Customer name"></div>
+<div><label>Phone number</label><input id="phone" inputmode="tel" placeholder="Phone number"></div>
+<div><label>Payment method</label><select id="payment"><option>Cash</option><option>Bank Transfer</option><option>POS</option><option>Credit</option><option>Other</option></select></div>
+<div class="full"><label>Extra note (optional)</label><input id="note" placeholder="e.g. Goods sold are not returnable"></div>
+</div>
+</section>
+<section class="card">
+<h2>Items sold</h2>
+<div class="items-head"><span>Product / description</span><span>Qty</span><span>Unit ₦</span><span></span></div>
+<div id="items"></div>
+<button id="add" class="secondary" type="button">＋ Add another item</button>
+<p class="hint">Enter quantity and unit price. Each line amount and the grand total are calculated automatically.</p>
+<div class="total"><span>GRAND TOTAL</span><span id="total">₦0.00</span></div>
+</section>
+<section class="card">
+<h2>Receipt preview</h2>
+<div id="preview" class="preview"></div>
+<p class="smallnote">Preview is formatted for a 58mm roll. Check your printer's paper setting in RawBT before printing.</p>
+</section>
+<section class="card">
+<h2>Print receipt</h2>
+<div class="actions">
+<button class="primary" id="share" type="button">Send to RawBT</button>
+<button class="secondary" id="browserPrint" type="button">Print / Save PDF</button>
+</div>
+<p class="hint">Tap “Send to RawBT”, then choose RawBT in Android's share/open menu if prompted. If it does not appear, use “Print / Save PDF” and select RawBT from the Android print-service list.</p>
+</section>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const money=n=>'₦'+Number(n||0).toLocaleString('en-NG',{minimumFractionDigits:2,maximumFractionDigits:2});
+function localDateValue(){const d=new Date();d.setMinutes(d.getMinutes()-d.getTimezoneOffset());return d.toISOString().slice(0,16)}
+$('date').value=localDateValue();
+$('saleId').value='CKD-'+new Date().toISOString().slice(0,10).replaceAll('-','')+'-001';
+function addItem(name='',qty='1',price=''){
+ const row=document.createElement('div');row.className='item';
+ row.innerHTML='<input class="desc" aria-label="Product description" placeholder="Product name"><input class="qty" aria-label="Quantity" type="number" min="0" step="any" value="1"><input class="price" aria-label="Unit price in naira" type="number" min="0" step="0.01" placeholder="0.00"><button class="remove" type="button" aria-label="Remove item">×</button>';
+ row.querySelector('.desc').value=name;row.querySelector('.qty').value=qty;row.querySelector('.price').value=price;
+ row.querySelectorAll('input').forEach(el=>el.addEventListener('input',update));
+ row.querySelector('.remove').addEventListener('click',()=>{row.remove();if(!$('items').children.length)addItem();update()});
+ $('items').appendChild(row);update();
+}
+function val(id){return $(id).value.trim()}
+function fmtDate(v){if(!v)return '';const d=new Date(v);return d.toLocaleString('en-GB',{day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit',hour12:false})}
+function wrap(s,width){const words=String(s||'').split(/\s+/);let lines=[],line='';for(const w of words){if(!w)continue;let candidate=line?line+' '+w:w;if(candidate.length>width&&line){lines.push(line);line=w}else line=candidate}if(line)lines.push(line);return lines}
+function buildReceipt(){
+ const width=32, rule='--------------------------------';
+ const out=[];
+ const center=s=>{s=String(s);return s.length>=width?s.slice(0,width):' '.repeat(Math.floor((width-s.length)/2))+s};
+ out.push(center('EST CKD AUTO & ASSOCIATES'),center('66 JUBILEE ROAD'),rule,center('SALES RECEIPT'),rule);
+ const fields=[['Sale ID',val('saleId')],['Cashier',val('cashier')],['Customer',val('customer')],['Phone',val('phone')],['Date',fmtDate(val('date'))]];
+ fields.forEach(([k,v])=>{if(v)wrap(k+': '+v,width).forEach(x=>out.push(x))});
+ out.push(rule);
+ let total=0;
+ [...$('items').children].forEach(row=>{
+  const desc=row.querySelector('.desc').value.trim(),q=Number(row.querySelector('.qty').value||0),p=Number(row.querySelector('.price').value||0);
+  if(!desc&&!p)return;
+  const amount=q*p;total+=amount;
+  wrap(desc,width).forEach(x=>out.push(x));
+  const left=`${q} x ${p.toLocaleString('en-NG',{maximumFractionDigits:2})}`;
+  const right=amount.toLocaleString('en-NG',{minimumFractionDigits:2,maximumFractionDigits:2});
+  const gap=Math.max(1,width-left.length-right.length);out.push(left+' '.repeat(gap)+right);
+ });
+ out.push(rule,'TOTAL'.padEnd(12)+money(total).padStart(20),rule,'Payment: '+(val('payment')||''));
+ if(val('note'))wrap('Note: '+val('note'),width).forEach(x=>out.push(x));
+ out.push(rule,center('THANK YOU FOR YOUR'),center('PATRONAGE!'),'',center('EST CKD AUTO & ASSOCIATES'),'');
+ return {text:out.join('\n'),total};
+}
+function update(){const r=buildReceipt();$('total').textContent=money(r.total);$('preview').textContent=r.text}
+document.querySelectorAll('input,select').forEach(el=>el.addEventListener('input',update));
+$('add').addEventListener('click',()=>addItem());
+$('browserPrint').addEventListener('click',()=>window.print());
+$('share').addEventListener('click',async()=>{
+ const text=buildReceipt().text;
+ try{
+  if(navigator.share){await navigator.share({title:'EST CKD Sales Receipt',text});}
+  else if(navigator.clipboard){await navigator.clipboard.writeText(text);alert('Receipt text copied. Open RawBT and use its paste/print option, or use Print / Save PDF.');}
+  else{alert('Use Print / Save PDF and select RawBT as the print service.');}
+ }catch(e){if(e.name!=='AbortError')alert('Sharing was not available. Use Print / Save PDF and select RawBT.');}
+});
+addItem('','1','');
+addItem('','1','');
+update();
+</script>
+<script>if ("serviceWorker" in navigator) { window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(()=>{})); }</script>
+</body>
+</html>
