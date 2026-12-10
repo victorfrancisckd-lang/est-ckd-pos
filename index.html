@@ -4,45 +4,48 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#17202a">
-<meta name="description" content="EST CKD Auto & Associates receipt maker">
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icons/icon-192.svg" type="image/svg+xml">
-
-<title>EST CKD Auto & Associates — Receipt Maker</title>
+<title>EST CKD AUTO & ASSOCIATES — POS</title>
 <style>
-:root{--ink:#17202a;--muted:#667085;--line:#d8dee6;--accent:#17202a}
-*{box-sizing:border-box} body{margin:0;background:#f2f4f7;color:#17202a;font:15px system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
-header{background:#17202a;color:#fff;padding:18px 16px}header h1{font-size:19px;margin:0 0 4px}header p{margin:0;color:#d0d5dd;font-size:13px}
-main{max-width:760px;margin:0 auto;padding:14px}
-.card{background:#fff;border:1px solid #e4e7ec;border-radius:14px;padding:15px;margin:0 0 13px;box-shadow:0 1px 2px #1018280d}
+:root{--ink:#17202a;--muted:#667085;--line:#d8dee6;--accent:#17202a;--green:#067647;--red:#b42318}
+*{box-sizing:border-box}body{margin:0;background:#f2f4f7;color:var(--ink);font:15px system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+header{background:#17202a;color:#fff;padding:16px}header h1{font-size:19px;margin:0 0 4px}header p{margin:0;color:#d0d5dd;font-size:13px}
+main{max-width:820px;margin:0 auto;padding:14px}.card{background:#fff;border:1px solid #e4e7ec;border-radius:14px;padding:15px;margin:0 0 13px;box-shadow:0 1px 2px #1018280d}
 h2{font-size:16px;margin:0 0 12px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 label{display:block;font-size:12px;color:#475467;margin:0 0 5px}
-input,select,textarea{width:100%;border:1px solid #cfd5dd;border-radius:9px;padding:10px;font:inherit;background:#fff;color:#17202a;min-width:0}
-input:focus,select:focus{outline:2px solid #98a2b3;border-color:#667085}
-.full{grid-column:1/-1}.items-head,.item{display:grid;grid-template-columns:minmax(0,1fr) 64px 104px 32px;gap:6px;align-items:center}
-.items-head{font-size:11px;color:#667085;margin-bottom:6px}.item{margin-bottom:8px}.item input{padding:9px 7px;font-size:13px}
-.remove{border:0;background:#fee4e2;color:#b42318;border-radius:8px;height:38px;font-size:18px}
+input,select{width:100%;border:1px solid #cfd5dd;border-radius:9px;padding:10px;font:inherit;background:#fff;color:#17202a;min-width:0}
 button{border:0;border-radius:10px;padding:12px 14px;font:600 14px system-ui;cursor:pointer}
-.primary{background:#17202a;color:white}.secondary{background:#eaecf0;color:#17202a}.actions{display:grid;grid-template-columns:1fr 1fr;gap:9px}.actions button{width:100%}
-#add{margin-top:4px;width:100%}.hint{font-size:12px;color:#667085;line-height:1.45;margin:8px 0 0}
-.total{display:flex;justify-content:space-between;font-weight:800;font-size:18px;border-top:1px dashed #98a2b3;padding-top:10px;margin-top:10px}
+.primary{background:#17202a;color:white}.secondary{background:#eaecf0;color:#17202a}.danger{background:#fee4e2;color:#b42318}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:9px}.actions button{width:100%}
+.full{grid-column:1/-1}.hint{font-size:12px;color:#667085;line-height:1.45;margin:8px 0 0}
+.status{font-size:13px;padding:9px 11px;border-radius:9px;background:#f2f4f7;margin:8px 0}.status.ok{background:#ecfdf3;color:#067647}.status.err{background:#fef3f2;color:#b42318}
+.items-head,.item{display:grid;grid-template-columns:minmax(0,1fr) 62px 100px 32px;gap:6px;align-items:center}
+.items-head{font-size:11px;color:#667085;margin-bottom:6px}.item{margin-bottom:8px}.item input{padding:9px 7px;font-size:13px}
+.remove{padding:0;background:#fee4e2;color:#b42318;height:38px;font-size:18px}
+#add{margin-top:4px;width:100%}.total{display:flex;justify-content:space-between;font-weight:800;font-size:18px;border-top:1px dashed #98a2b3;padding-top:10px;margin-top:10px}
 .preview{background:#fff;border:1px dashed #98a2b3;padding:14px;max-width:340px;margin:auto;font:12px/1.35 "Courier New",monospace;white-space:pre-wrap;overflow-wrap:anywhere}
-.preview-title{text-align:center;font-weight:bold;margin-bottom:8px}
-.smallnote{font-size:12px;color:#667085}
-@media(max-width:420px){.grid{grid-template-columns:1fr}.full{grid-column:auto}.items-head,.item{grid-template-columns:minmax(0,1fr) 48px 88px 28px}.item input{font-size:12px;padding:8px 5px}}
-@media print{
- body{background:#fff}header,main>.card:not(.preview-card),.preview-card h2,.preview-card .smallnote{display:none!important}
- main{padding:0;margin:0;max-width:none}.card{border:0;box-shadow:none;padding:0;margin:0}
- .preview{border:0;padding:0;width:48mm;max-width:48mm;margin:0;font-size:10px;line-height:1.25}
- @page{size:58mm auto;margin:2mm}
-}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;padding:9px 5px;border-bottom:1px solid #eaecf0}th{color:#667085;font-size:11px}
+.row-actions{display:flex;gap:6px}.row-actions button{padding:7px 9px;font-size:12px}
+.hidden{display:none!important}.topline{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+@media(max-width:480px){.grid{grid-template-columns:1fr}.full{grid-column:auto}.items-head,.item{grid-template-columns:minmax(0,1fr) 48px 86px 28px}.item input{font-size:12px;padding:8px 5px}table{font-size:12px}}
+@media print{body{background:#fff}header,main>.card:not(.preview-card){display:none!important}main{padding:0;margin:0;max-width:none}.card{border:0;box-shadow:none;padding:0;margin:0}.preview{border:0;padding:0;width:48mm;max-width:48mm;margin:0;font-size:10px;line-height:1.25}@page{size:58mm auto;margin:2mm}}
 </style>
 </head>
 <body>
-<header><h1>EST CKD AUTO & ASSOCIATES</h1><p>66 JUBILEE ROAD · 58mm Receipt Maker</p></header>
+<header><h1>EST CKD AUTO & ASSOCIATES</h1><p>66 JUBILEE ROAD · Cloud POS · 58mm receipts</p></header>
 <main>
+<section class="card" id="authCard">
+<h2>Owner / Staff sign in</h2>
+<div class="grid">
+<div><label>Email address</label><input id="email" type="email" autocomplete="username" placeholder="Enter your account email"></div>
+<div><label>Password</label><input id="password" type="password" autocomplete="current-password" placeholder="Enter your password"></div>
+</div>
+<div class="actions" style="margin-top:10px"><button class="primary" id="loginBtn">Sign in</button><button class="secondary" id="logoutBtn" disabled>Sign out</button></div>
+<div id="authStatus" class="status">Sign in with the account you created in Supabase Authentication.</div>
+</section>
+
+<div id="appArea" class="hidden">
 <section class="card">
-<h2>Receipt details</h2>
+<div class="topline"><h2>New sale</h2><span id="signedInAs" class="smallnote"></span></div>
 <div class="grid">
 <div><label>Receipt / Sale ID</label><input id="saleId" placeholder="e.g. CKD-0001"></div>
 <div><label>Date & time</label><input id="date" type="datetime-local"></div>
@@ -58,79 +61,60 @@ button{border:0;border-radius:10px;padding:12px 14px;font:600 14px system-ui;cur
 <div class="items-head"><span>Product / description</span><span>Qty</span><span>Unit ₦</span><span></span></div>
 <div id="items"></div>
 <button id="add" class="secondary" type="button">＋ Add another item</button>
-<p class="hint">Enter quantity and unit price. Each line amount and the grand total are calculated automatically.</p>
 <div class="total"><span>GRAND TOTAL</span><span id="total">₦0.00</span></div>
-</section>
-<section class="card">
-<h2>Receipt preview</h2>
-<div id="preview" class="preview"></div>
-<p class="smallnote">Preview is formatted for a 58mm roll. Check your printer's paper setting in RawBT before printing.</p>
-</section>
-<section class="card">
-<h2>Print receipt</h2>
-<div class="actions">
-<button class="primary" id="share" type="button">Send to RawBT</button>
-<button class="secondary" id="browserPrint" type="button">Print / Save PDF</button>
+<div class="actions" style="margin-top:12px">
+<button class="primary" id="saveSale" type="button">Save sale to cloud</button>
+<button class="secondary" id="clearForm" type="button">New / Clear form</button>
 </div>
-<p class="hint">Tap “Send to RawBT”, then choose RawBT in Android's share/open menu if prompted. If it does not appear, use “Print / Save PDF” and select RawBT from the Android print-service list.</p>
+<div id="saveStatus" class="status">A sale is stored in the cloud only after you tap “Save sale to cloud”.</div>
 </section>
+<section class="card preview-card">
+<h2>Receipt preview</h2><div id="preview" class="preview"></div>
+<p class="hint">For 58mm paper. Check the paper setting in RawBT before printing.</p>
+<div class="actions" style="margin-top:10px"><button class="primary" id="share" type="button">Send to RawBT</button><button class="secondary" id="browserPrint" type="button">Print / Save PDF</button></div>
+</section>
+<section class="card">
+<div class="topline"><h2>Cloud sales history</h2><button class="secondary" id="refreshHistory">Refresh</button></div>
+<div class="grid" style="margin-bottom:10px"><div class="full"><label>Search receipt, customer, phone or cashier</label><input id="searchSales" placeholder="Type to search loaded sales"></div></div>
+<div id="historyStatus" class="status">Your saved sales will appear here.</div>
+<div style="overflow-x:auto"><table><thead><tr><th>Date</th><th>Receipt</th><th>Customer</th><th>Total</th><th>Action</th></tr></thead><tbody id="historyRows"></tbody></table></div>
+<p class="hint">History is private to the signed-in account. It loads the latest 100 sales.</p>
+</section>
+</div>
 </main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
+/* Public browser configuration. RLS protects the sales table; never put a secret/service-role key here. */
+const SUPABASE_URL = 'https://pbuoryyiblvkcykgrwid.supabase.co';
+const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_UTT1hGEMohzGexA7a5KE5A_-dGrU40S';
+const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
 const $=id=>document.getElementById(id);
+let currentUser=null, historyCache=[];
 const money=n=>'₦'+Number(n||0).toLocaleString('en-NG',{minimumFractionDigits:2,maximumFractionDigits:2});
 function localDateValue(){const d=new Date();d.setMinutes(d.getMinutes()-d.getTimezoneOffset());return d.toISOString().slice(0,16)}
-$('date').value=localDateValue();
-$('saleId').value='CKD-'+new Date().toISOString().slice(0,10).replaceAll('-','')+'-001';
-function addItem(name='',qty='1',price=''){
- const row=document.createElement('div');row.className='item';
- row.innerHTML='<input class="desc" aria-label="Product description" placeholder="Product name"><input class="qty" aria-label="Quantity" type="number" min="0" step="any" value="1"><input class="price" aria-label="Unit price in naira" type="number" min="0" step="0.01" placeholder="0.00"><button class="remove" type="button" aria-label="Remove item">×</button>';
- row.querySelector('.desc').value=name;row.querySelector('.qty').value=qty;row.querySelector('.price').value=price;
- row.querySelectorAll('input').forEach(el=>el.addEventListener('input',update));
- row.querySelector('.remove').addEventListener('click',()=>{row.remove();if(!$('items').children.length)addItem();update()});
- $('items').appendChild(row);update();
-}
+function newReceiptNo(){const d=new Date();return 'CKD-'+d.getFullYear()+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0')+'-'+String(d.getHours()).padStart(2,'0')+String(d.getMinutes()).padStart(2,'0')+String(d.getSeconds()).padStart(2,'0')}
+function setStatus(id,msg,kind=''){const e=$(id);e.textContent=msg;e.className='status'+(kind?' '+kind:'')}
 function val(id){return $(id).value.trim()}
 function fmtDate(v){if(!v)return '';const d=new Date(v);return d.toLocaleString('en-GB',{day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit',hour12:false})}
-function wrap(s,width){const words=String(s||'').split(/\s+/);let lines=[],line='';for(const w of words){if(!w)continue;let candidate=line?line+' '+w:w;if(candidate.length>width&&line){lines.push(line);line=w}else line=candidate}if(line)lines.push(line);return lines}
-function buildReceipt(){
- const width=32, rule='--------------------------------';
- const out=[];
- const center=s=>{s=String(s);return s.length>=width?s.slice(0,width):' '.repeat(Math.floor((width-s.length)/2))+s};
- out.push(center('EST CKD AUTO & ASSOCIATES'),center('66 JUBILEE ROAD'),rule,center('SALES RECEIPT'),rule);
- const fields=[['Sale ID',val('saleId')],['Cashier',val('cashier')],['Customer',val('customer')],['Phone',val('phone')],['Date',fmtDate(val('date'))]];
- fields.forEach(([k,v])=>{if(v)wrap(k+': '+v,width).forEach(x=>out.push(x))});
- out.push(rule);
- let total=0;
- [...$('items').children].forEach(row=>{
-  const desc=row.querySelector('.desc').value.trim(),q=Number(row.querySelector('.qty').value||0),p=Number(row.querySelector('.price').value||0);
-  if(!desc&&!p)return;
-  const amount=q*p;total+=amount;
-  wrap(desc,width).forEach(x=>out.push(x));
-  const left=`${q} x ${p.toLocaleString('en-NG',{maximumFractionDigits:2})}`;
-  const right=amount.toLocaleString('en-NG',{minimumFractionDigits:2,maximumFractionDigits:2});
-  const gap=Math.max(1,width-left.length-right.length);out.push(left+' '.repeat(gap)+right);
- });
- out.push(rule,'TOTAL'.padEnd(12)+money(total).padStart(20),rule,'Payment: '+(val('payment')||''));
- if(val('note'))wrap('Note: '+val('note'),width).forEach(x=>out.push(x));
- out.push(rule,center('THANK YOU FOR YOUR'),center('PATRONAGE!'),'',center('EST CKD AUTO & ASSOCIATES'),'');
- return {text:out.join('\n'),total};
-}
+function addItem(name='',qty='1',price=''){const row=document.createElement('div');row.className='item';row.innerHTML='<input class="desc" aria-label="Product description" placeholder="Product name"><input class="qty" aria-label="Quantity" type="number" min="0" step="any" value="1"><input class="price" aria-label="Unit price in naira" type="number" min="0" step="0.01" placeholder="0.00"><button class="remove" type="button" aria-label="Remove item">×</button>';row.querySelector('.desc').value=name;row.querySelector('.qty').value=qty;row.querySelector('.price').value=price;row.querySelectorAll('input').forEach(el=>el.addEventListener('input',update));row.querySelector('.remove').addEventListener('click',()=>{row.remove();if(!$('items').children.length)addItem();update()});$('items').appendChild(row);update()}
+function getItems(){return [...$('items').children].map(row=>({description:row.querySelector('.desc').value.trim(),quantity:Number(row.querySelector('.qty').value||0),unit_price:Number(row.querySelector('.price').value||0)})).filter(x=>x.description||x.unit_price>0)}
+function buildReceipt(){const width=32,rule='--------------------------------',out=[];const center=s=>{s=String(s);return s.length>=width?s.slice(0,width):' '.repeat(Math.floor((width-s.length)/2))+s};out.push(center('EST CKD AUTO & ASSOCIATES'),center('66 JUBILEE ROAD'),rule,center('SALES RECEIPT'),rule);[['Sale ID',val('saleId')],['Cashier',val('cashier')],['Customer',val('customer')],['Phone',val('phone')],['Date',fmtDate(val('date'))]].forEach(([k,v])=>{if(v)out.push(k+': '+v)});out.push(rule);let total=0;getItems().forEach(x=>{const amount=x.quantity*x.unit_price;total+=amount;out.push(x.description);const left=`${x.quantity} x ${x.unit_price.toLocaleString('en-NG',{maximumFractionDigits:2})}`,right=amount.toLocaleString('en-NG',{minimumFractionDigits:2,maximumFractionDigits:2});out.push(left+' '.repeat(Math.max(1,width-left.length-right.length))+right)});out.push(rule,'TOTAL'.padEnd(12)+money(total).padStart(20),rule,'Payment: '+val('payment'));if(val('note'))out.push('Note: '+val('note'));out.push(rule,center('THANK YOU FOR YOUR'),center('PATRONAGE!'),'');return {text:out.join('\n'),total}}
 function update(){const r=buildReceipt();$('total').textContent=money(r.total);$('preview').textContent=r.text}
-document.querySelectorAll('input,select').forEach(el=>el.addEventListener('input',update));
-$('add').addEventListener('click',()=>addItem());
-$('browserPrint').addEventListener('click',()=>window.print());
-$('share').addEventListener('click',async()=>{
- const text=buildReceipt().text;
- try{
-  if(navigator.share){await navigator.share({title:'EST CKD Sales Receipt',text});}
-  else if(navigator.clipboard){await navigator.clipboard.writeText(text);alert('Receipt text copied. Open RawBT and use its paste/print option, or use Print / Save PDF.');}
-  else{alert('Use Print / Save PDF and select RawBT as the print service.');}
- }catch(e){if(e.name!=='AbortError')alert('Sharing was not available. Use Print / Save PDF and select RawBT.');}
-});
-addItem('','1','');
-addItem('','1','');
-update();
+function resetForm(){ $('saleId').value=newReceiptNo();$('date').value=localDateValue();$('customer').value='';$('phone').value='';$('note').value='';$('payment').value='Cash';$('items').innerHTML='';addItem();addItem();update();setStatus('saveStatus','Ready for the next sale.')}
+async function refreshAuth(){const {data:{session}}=await db.auth.getSession();currentUser=session?.user||null;$('appArea').classList.toggle('hidden',!currentUser);$('logoutBtn').disabled=!currentUser;if(currentUser){$('signedInAs').textContent='Signed in: '+(currentUser.email||'account');$('cashier').value=$('cashier').value||'';await loadHistory()}else{$('signedInAs').textContent='';$('historyRows').innerHTML='';historyCache=[]}}
+$('loginBtn').onclick=async()=>{const email=val('email'),password=$('password').value;if(!email||!password){setStatus('authStatus','Enter your email and password.','err');return}setStatus('authStatus','Signing in…');const {error}=await db.auth.signInWithPassword({email,password});if(error){setStatus('authStatus',error.message,'err');return}setStatus('authStatus','Signed in successfully.','ok');$('password').value='';await refreshAuth()};
+$('logoutBtn').onclick=async()=>{await db.auth.signOut();setStatus('authStatus','You have signed out.');await refreshAuth()};
+db.auth.onAuthStateChange((_event,session)=>{currentUser=session?.user||null;$('appArea').classList.toggle('hidden',!currentUser);$('logoutBtn').disabled=!currentUser;if(currentUser){$('signedInAs').textContent='Signed in: '+(currentUser.email||'account');setTimeout(loadHistory,0)}});
+$('add').onclick=()=>addItem();document.querySelectorAll('#appArea input,#appArea select').forEach(el=>el.addEventListener('input',update));
+$('clearForm').onclick=resetForm;
+$('saveSale').onclick=async()=>{if(!currentUser){setStatus('saveStatus','Please sign in first.','err');return}const items=getItems();if(!items.length||!items.some(x=>x.description&&x.quantity>0)){setStatus('saveStatus','Add at least one product with a description and quantity.','err');return}if(items.some(x=>x.quantity<0||x.unit_price<0)){setStatus('saveStatus','Quantity and price cannot be negative.','err');return}const receipt=val('saleId')||newReceiptNo();$('saleId').value=receipt;const total=items.reduce((s,x)=>s+x.quantity*x.unit_price,0);const payload={receipt_number:receipt,customer_name:val('customer')||null,customer_phone:val('phone')||null,cashier_name:val('cashier')||null,payment_method:val('payment'),items,subtotal:total,total,note:val('note')||null};setStatus('saveStatus','Saving sale securely to the cloud…');const {error}=await db.from('sales').insert(payload);if(error){setStatus('saveStatus','Could not save: '+error.message,'err');return}setStatus('saveStatus','Sale saved successfully to cloud. You can now print the receipt.','ok');await loadHistory()};
+$('refreshHistory').onclick=loadHistory;
+async function loadHistory(){if(!currentUser)return;setStatus('historyStatus','Loading saved sales…');const {data,error}=await db.from('sales').select('id,receipt_number,customer_name,customer_phone,cashier_name,payment_method,items,total,note,created_at').order('created_at',{ascending:false}).limit(100);if(error){setStatus('historyStatus','Could not load history: '+error.message,'err');return}historyCache=data||[];renderHistory();setStatus('historyStatus',historyCache.length+' saved sale(s) loaded.','ok')}
+function renderHistory(){const q=val('searchSales').toLowerCase();const rows=historyCache.filter(s=>[s.receipt_number,s.customer_name,s.customer_phone,s.cashier_name].join(' ').toLowerCase().includes(q));$('historyRows').innerHTML='';rows.forEach(s=>{const tr=document.createElement('tr');const td=(v)=>{const e=document.createElement('td');e.textContent=v??'';return e};tr.append(td(fmtDate(s.created_at)),td(s.receipt_number),td(s.customer_name),td(money(s.total)));const act=td('');const wrap=document.createElement('div');wrap.className='row-actions';const view=document.createElement('button');view.className='secondary';view.textContent='View / print';view.onclick=()=>restoreSale(s);wrap.append(view);act.append(wrap);tr.append(act);$('historyRows').append(tr)})}
+$('searchSales').addEventListener('input',renderHistory);
+function restoreSale(s){$('saleId').value=s.receipt_number||'';$('date').value=localDateValue();$('cashier').value=s.cashier_name||'';$('customer').value=s.customer_name||'';$('phone').value=s.customer_phone||'';$('payment').value=s.payment_method||'Cash';$('note').value=s.note||'';$('items').innerHTML='';(Array.isArray(s.items)?s.items:[]).forEach(x=>addItem(x.description,x.quantity,x.unit_price));if(!$('items').children.length)addItem();update();window.scrollTo({top:0,behavior:'smooth'});setStatus('saveStatus','Loaded saved receipt. Use Send to RawBT or Print / Save PDF. Do not save again unless you intend to create a new sale.','ok')}
+$('browserPrint').onclick=()=>window.print();
+$('share').onclick=async()=>{const text=buildReceipt().text;try{if(navigator.share)await navigator.share({title:'EST CKD Sales Receipt',text});else if(navigator.clipboard){await navigator.clipboard.writeText(text);alert('Receipt text copied. Open RawBT and paste/print, or use Print / Save PDF.')}else alert('Use Print / Save PDF and select RawBT.')}catch(e){if(e.name!=='AbortError')alert('Sharing unavailable. Use Print / Save PDF and select RawBT.')}};
+$('date').value=localDateValue();$('saleId').value=newReceiptNo();addItem();addItem();update();refreshAuth();
 </script>
-<script>if ("serviceWorker" in navigator) { window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(()=>{})); }</script>
-</body>
-</html>
+</body></html>
